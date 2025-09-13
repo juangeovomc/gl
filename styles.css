@@ -350,6 +350,230 @@ body {
     overflow: hidden;
 }
 
+/* Nuevo Lanzamiento Section */
+.new-launch-section {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.new-launch-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23333" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    opacity: 0.1;
+}
+
+.new-launch-content {
+    position: relative;
+    z-index: 2;
+}
+
+.launch-badge {
+    margin-bottom: 2.5rem;
+    display: inline-block;
+}
+
+.launch-badge .badge {
+    background: linear-gradient(45deg, #28a745, #20c997) !important;
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 25px;
+    animation: newLaunchPulse 2s ease-in-out infinite alternate;
+    padding: 0.5rem 1.5rem;
+    display: inline-block;
+    border: none;
+    text-transform: uppercase;
+}
+
+.launch-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    margin-top: 0;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    clear: both;
+    display: block;
+}
+
+.launch-description {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.launch-features {
+    margin-bottom: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.launch-price {
+    margin-bottom: 2rem;
+}
+
+.current-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-right: 1rem;
+}
+
+.old-price {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+.launch-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.new-launch-image {
+    position: relative;
+    z-index: 2;
+}
+
+.product-showcase {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    background: var(--secondary-bg);
+}
+
+.showcase-img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.image-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-showcase:hover .image-controls {
+    opacity: 1;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--primary-bg);
+    font-size: 1.2rem;
+}
+
+.control-btn:hover {
+    background: var(--text-primary);
+    transform: scale(1.1);
+}
+
+.image-indicators-showcase {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.image-indicators-showcase .indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.image-indicators-showcase .indicator.active {
+    background: var(--text-primary);
+    transform: scale(1.2);
+}
+
+/* Responsive para Nuevo Lanzamiento */
+@media (max-width: 768px) {
+    .new-launch-section {
+        padding: 3rem 0;
+    }
+    
+    .launch-badge {
+        margin-bottom: 2rem;
+    }
+    
+    .launch-badge .badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 1rem;
+    }
+    
+    .launch-title {
+        font-size: 2.5rem;
+        margin-top: 0;
+    }
+    
+    .launch-description {
+        font-size: 1rem;
+    }
+    
+    .current-price {
+        font-size: 2rem;
+    }
+    
+    .launch-buttons {
+        flex-direction: column;
+    }
+    
+    .launch-buttons .btn {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    
+    .showcase-img {
+        height: 400px;
+    }
+    
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
 .hero-content {
     max-width: 1200px;
     margin: 0 auto;
@@ -3298,6 +3522,24 @@ body {
     background: linear-gradient(45deg, #ffd700, #ffed4e) !important;
     color: #000 !important;
     animation: pulse 2s infinite;
+}
+
+/* Badge específico para NUEVO LANZAMIENTO */
+.product-badge.new-launch .badge {
+    background: linear-gradient(45deg, #28a745, #20c997) !important;
+    color: #ffffff !important;
+    animation: newLaunchPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes newLaunchPulse {
+    0% {
+        box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        transform: scale(1);
+    }
+    100% {
+        box-shadow: 0 4px 16px rgba(40, 167, 69, 0.6);
+        transform: scale(1.05);
+    }
 }
 
 .product-overlay {

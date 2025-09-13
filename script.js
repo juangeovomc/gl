@@ -80,8 +80,43 @@ const products = {
         id: 4,
         name: "Turnal",
         price: 130000,
-        image: "assets/dogfrente.jpeg",
+        image: "assets/turnalfrente.jpeg",
         description: "Edición limitada con acabados premium"
+    },
+    5: {
+        id: 5,
+        name: "Shadow Lord Tee",
+        price: 160000,
+        image: "assets/shadowfrente.jpeg",
+        description: "Nueva colección exclusiva 2025"
+    },
+    6: {
+        id: 6,
+        name: "Look At Me",
+        price: 130000,
+        image: "assets/lookfrente.jpeg",
+        description: "Estilo urbano"
+    },
+    7: {
+        id: 7,
+        name: "Essencial Gold",
+        price: 170000,
+        image: "assets/goldfrent.jpeg",
+        description: "Edición nocturna exclusiva"
+    },
+    8: {
+        id: 8,
+        name: "Golden Era",
+        price: 155000,
+        image: "assets/shinefrente.jpeg",
+        description: "Clásico con acabados dorados"
+    },
+    9: {
+        id: 9,
+        name: "Urban Legend",
+        price: 185000,
+        image: "assets/narva.jpeg",
+        description: "Edición limitada solo 100 unidades"
     }
 };
 
@@ -570,17 +605,39 @@ function changeToImage(productCard, imageIndex) {
     console.log('🎯 Cambiando a imagen:', imageIndex);
     
     const images = JSON.parse(productCard.getAttribute('data-images'));
-    if (!images || !images[imageIndex]) return;
+    console.log('📸 Imágenes disponibles:', images);
+    
+    if (!images || !images[imageIndex]) {
+        console.error('❌ No se encontró la imagen en el índice:', imageIndex);
+        return;
+    }
     
     const currentImg = productCard.querySelector('.product-img');
     const indicators = productCard.querySelectorAll('.indicator');
+    
+    if (!currentImg) {
+        console.error('❌ No se encontró la imagen actual');
+        return;
+    }
+    
+    console.log('🔄 Cambiando de:', currentImg.src, 'a:', images[imageIndex]);
     
     // Cambiar imagen con efecto de transición
     currentImg.style.opacity = '0';
     
     setTimeout(() => {
-        currentImg.src = images[imageIndex];
-        currentImg.style.opacity = '1';
+        // Verificar que la imagen existe antes de cambiarla
+        const newImg = new Image();
+        newImg.onload = function() {
+            currentImg.src = images[imageIndex];
+            currentImg.style.opacity = '1';
+            console.log('✅ Imagen cargada correctamente:', images[imageIndex]);
+        };
+        newImg.onerror = function() {
+            console.error('❌ Error al cargar la imagen:', images[imageIndex]);
+            currentImg.style.opacity = '1'; // Restaurar opacidad aunque falle
+        };
+        newImg.src = images[imageIndex];
         
         // Actualizar indicadores
         indicators.forEach((indicator, index) => {
@@ -591,6 +648,52 @@ function changeToImage(productCard, imageIndex) {
             }
         });
     }, 150);
+}
+
+// Función para el showcase del nuevo lanzamiento
+let currentShowcaseIndex = 0;
+const showcaseImages = ['assets/shadowfrente.jpeg', 'assets/shadowatras.jpeg'];
+
+function changeShowcaseImage(direction) {
+    console.log('🔄 Cambiando imagen del showcase:', direction);
+    
+    currentShowcaseIndex += direction;
+    
+    if (currentShowcaseIndex < 0) {
+        currentShowcaseIndex = showcaseImages.length - 1;
+    } else if (currentShowcaseIndex >= showcaseImages.length) {
+        currentShowcaseIndex = 0;
+    }
+    
+    const showcaseImg = document.getElementById('showcaseImg');
+    const indicators = document.querySelectorAll('.image-indicators-showcase .indicator');
+    
+    if (showcaseImg) {
+        showcaseImg.style.opacity = '0';
+        
+        setTimeout(() => {
+            const newImg = new Image();
+            newImg.onload = function() {
+                showcaseImg.src = showcaseImages[currentShowcaseIndex];
+                showcaseImg.style.opacity = '1';
+                console.log('✅ Imagen del showcase cargada:', showcaseImages[currentShowcaseIndex]);
+            };
+            newImg.onerror = function() {
+                console.error('❌ Error al cargar imagen del showcase:', showcaseImages[currentShowcaseIndex]);
+                showcaseImg.style.opacity = '1';
+            };
+            newImg.src = showcaseImages[currentShowcaseIndex];
+            
+            // Actualizar indicadores
+            indicators.forEach((indicator, index) => {
+                if (index === currentShowcaseIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }, 150);
+    }
 }
 
 function showProductModal(productCard) {

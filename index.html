@@ -164,6 +164,68 @@
         </div>
     </section>
 
+    <!-- Nuevo Lanzamiento Section -->
+    <section class="new-launch-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="new-launch-content">
+                        <div class="launch-badge">
+                            <span class="badge">NUEVO LANZAMIENTO</span>
+                        </div>
+                        <h2 class="launch-title">Shadow Lord Tee</h2>
+                        <p class="launch-description">Descubre nuestra nueva colección exclusiva 2025. Diseño minimalista con acabados premium que define el estilo urbano moderno.</p>
+                        <div class="launch-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Algodón 100% Premium</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Diseño Exclusivo</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Edición Limitada</span>
+                            </div>
+                        </div>
+                        <div class="launch-price">
+                            <span class="current-price">$160.000</span>
+                            <span class="old-price">$180.000</span>
+                        </div>
+                        <div class="launch-buttons">
+                            <button class="btn btn-light btn-lg me-3" onclick="scrollToProducts()">
+                                <i class="fas fa-eye me-2"></i>Ver Detalles
+                            </button>
+                            <button class="btn btn-outline-light btn-lg" onclick="addToCart(5)">
+                                <i class="fas fa-shopping-cart me-2"></i>Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="new-launch-image">
+                        <div class="product-showcase">
+                            <img src="assets/shadowfrente.jpeg" alt="Shadow Lord Tee" class="showcase-img" id="showcaseImg">
+                            <div class="image-controls">
+                                <button class="control-btn prev-btn" onclick="changeShowcaseImage(-1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="control-btn next-btn" onclick="changeShowcaseImage(1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div class="image-indicators-showcase">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Products Section -->
     <section id="products" class="products py-5">
         <div class="container">
@@ -285,19 +347,211 @@
 
                 <!-- Producto 4 -->
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-5s" data-product="4" data-images='["assets/dogfrente.jpeg"]'>
+                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-5s" data-product="4" data-images='["assets/turnalfrente.jpeg", "assets/thurnalatras.jpeg"]'>
                         <div class="product-image position-relative overflow-hidden">
-                            <img src="assets/dogfrente.jpeg" alt="Turnal" class="product-img w-100 h-100 object-fit-cover">
+                            <img src="assets/turnalfrente.jpeg" alt="Turnal" class="product-img w-100 h-100 object-fit-cover">
                             <div class="product-badge bestseller position-absolute top-0 start-0 m-3">
                                 <span class="badge bg-warning text-dark px-3 py-2">MÁS COMPRADO</span>
                             </div>
-                            <!-- Sin controles de navegación porque solo tiene una imagen -->
+                            <!-- Controles de navegación de imágenes -->
+                            <div class="image-nav-controls position-absolute top-50 start-0 w-100 d-flex justify-content-between px-3">
+                                <button class="nav-btn prev-btn" onclick="changeProductImage(this, -1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="nav-btn next-btn" onclick="changeProductImage(this, 1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <!-- Indicadores de imagen -->
+                            <div class="image-indicators position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                            </div>
                         </div>
                         <div class="product-info p-4 text-center">
                             <h3 class="product-name h5 mb-3" style="height: 3rem; display: flex; align-items: center; justify-content: center;">Turnal</h3>
                             <p class="product-description text-white mb-3">Edición limitada con acabados premium</p>
                             <div class="product-price d-flex justify-content-center align-items-center gap-3 mb-3">
                                 <span class="price h4 text-white mb-0">$130.000</span>
+                            </div>
+                            <button class="btn btn-light btn-lg btn-quick-view w-100">
+                                <i class="fas fa-eye me-2"></i>Vista Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 5 - NUEVO LANZAMIENTO -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-6s" data-product="5" data-images='["assets/shadowfrente.jpeg", "assets/shadowatras.jpeg"]'>
+                        <div class="product-image position-relative overflow-hidden">
+                            <img src="assets/shadowfrente.jpeg" alt="Shadow Lord Tee" class="product-img w-100 h-100 object-fit-cover">
+                            <div class="product-badge new-launch position-absolute top-0 start-0 m-3">
+                                <span class="badge bg-success text-white px-3 py-2">NUEVO LANZAMIENTO</span>
+                            </div>
+                            <!-- Controles de navegación de imágenes -->
+                            <div class="image-nav-controls position-absolute top-50 start-0 w-100 d-flex justify-content-between px-3">
+                                <button class="nav-btn prev-btn" onclick="changeProductImage(this, -1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="nav-btn next-btn" onclick="changeProductImage(this, 1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <!-- Indicadores de imagen -->
+                            <div class="image-indicators position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                            </div>
+                        </div>
+                        <div class="product-info p-4 text-center">
+                            <h3 class="product-name h5 mb-3" style="height: 3rem; display: flex; align-items: center; justify-content: center;">Shadow Lord Tee</h3>
+                            <p class="product-description text-white mb-3">Nueva colección exclusiva 2025</p>
+                            <div class="product-price d-flex justify-content-center align-items-center gap-3 mb-3">
+                                <span class="price h4 text-white mb-0">$160.000</span>
+                                <span class="old-price text-white text-decoration-line-through">$180.000</span>
+                            </div>
+                            <button class="btn btn-light btn-lg btn-quick-view w-100">
+                                <i class="fas fa-eye me-2"></i>Vista Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-7s" data-product="6" data-images='["assets/lookfrente.jpeg", "assets/lookatras.jpeg"]'>
+                        <div class="product-image position-relative overflow-hidden">
+                            <img src="assets/lookfrente.jpeg" alt="Look At Me" class="product-img w-100 h-100 object-fit-cover">
+                            <!-- Controles de navegación de imágenes -->
+                            <div class="image-nav-controls position-absolute top-50 start-0 w-100 d-flex justify-content-between px-3">
+                                <button class="nav-btn prev-btn" onclick="changeProductImage(this, -1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="nav-btn next-btn" onclick="changeProductImage(this, 1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <!-- Indicadores de imagen -->
+                            <div class="image-indicators position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                            </div>
+                        </div>
+                        <div class="product-info p-4 text-center">
+                            <h3 class="product-name h5 mb-3" style="height: 3rem; display: flex; align-items: center; justify-content: center;">Look At Me</h3>
+                            <p class="product-description text-white mb-3">Estilo urbano</p>
+                            <div class="product-price d-flex justify-content-center align-items-center gap-3 mb-3">
+                                <span class="price h4 text-white mb-0">$130.000</span>
+                                <span class="old-price text-white text-decoration-line-through">$150.000</span>
+                            </div>
+                            <button class="btn btn-light btn-lg btn-quick-view w-100">
+                                <i class="fas fa-eye me-2"></i>Vista Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 7 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-8s" data-product="7" data-images='["assets/goldfrent.jpeg", "assets/goldatras.jpeg"]'>
+                        <div class="product-image position-relative overflow-hidden">
+                            <img src="assets/goldfrent.jpeg" alt="Essencial Gold" class="product-img w-100 h-100 object-fit-cover">
+                            <div class="product-badge premium position-absolute top-0 start-0 m-3">
+                                <span class="badge bg-primary text-white px-3 py-2">PREMIUM</span>
+                            </div>
+                            <!-- Controles de navegación de imágenes -->
+                            <div class="image-nav-controls position-absolute top-50 start-0 w-100 d-flex justify-content-between px-3">
+                                <button class="nav-btn prev-btn" onclick="changeProductImage(this, -1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="nav-btn next-btn" onclick="changeProductImage(this, 1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <!-- Indicadores de imagen -->
+                            <div class="image-indicators position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                            </div>
+                        </div>
+                        <div class="product-info p-4 text-center">
+                            <h3 class="product-name h5 mb-3" style="height: 3rem; display: flex; align-items: center; justify-content: center;">Essencial Gold</h3>
+                            <p class="product-description text-white mb-3">Edición nocturna exclusiva</p>
+                            <div class="product-price d-flex justify-content-center align-items-center gap-3 mb-3">
+                                <span class="price h4 text-white mb-0">$100.000</span>
+                            </div>
+                            <button class="btn btn-light btn-lg btn-quick-view w-100">
+                                <i class="fas fa-eye me-2"></i>Vista Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 8 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-9s" data-product="8" data-images='["assets/shinefrente.jpeg", "assets/dogfrente.jpeg"]'>
+                        <div class="product-image position-relative overflow-hidden">
+                            <img src="assets/shinefrente.jpeg" alt="Golden Era" class="product-img w-100 h-100 object-fit-cover">
+                            <!-- Controles de navegación de imágenes -->
+                            <div class="image-nav-controls position-absolute top-50 start-0 w-100 d-flex justify-content-between px-3">
+                                <button class="nav-btn prev-btn" onclick="changeProductImage(this, -1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="nav-btn next-btn" onclick="changeProductImage(this, 1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <!-- Indicadores de imagen -->
+                            <div class="image-indicators position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                            </div>
+                        </div>
+                        <div class="product-info p-4 text-center">
+                            <h3 class="product-name h5 mb-3" style="height: 3rem; display: flex; align-items: center; justify-content: center;">Golden Era</h3>
+                            <p class="product-description text-white mb-3">Clásico con acabados dorados</p>
+                            <div class="product-price d-flex justify-content-center align-items-center gap-3 mb-3">
+                                <span class="price h4 text-white mb-0">$155.000</span>
+                                <span class="old-price text-white text-decoration-line-through">$175.000</span>
+                            </div>
+                            <button class="btn btn-light btn-lg btn-quick-view w-100">
+                                <i class="fas fa-eye me-2"></i>Vista Rápida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 9 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="product-card h-100 animate__animated animate__fadeInUp animate__delay-10s" data-product="9" data-images='["assets/narva.jpeg", "assets/darkfrente.jpeg", "assets/shineatras.jpeg"]'>
+                        <div class="product-image position-relative overflow-hidden">
+                            <img src="assets/narva.jpeg" alt="Urban Legend" class="product-img w-100 h-100 object-fit-cover">
+                            <div class="product-badge limited position-absolute top-0 start-0 m-3">
+                                <span class="badge bg-danger text-white px-3 py-2">LIMITADO</span>
+                            </div>
+                            <!-- Controles de navegación de imágenes -->
+                            <div class="image-nav-controls position-absolute top-50 start-0 w-100 d-flex justify-content-between px-3">
+                                <button class="nav-btn prev-btn" onclick="changeProductImage(this, -1)">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="nav-btn next-btn" onclick="changeProductImage(this, 1)">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <!-- Indicadores de imagen -->
+                            <div class="image-indicators position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                                <span class="indicator active" data-index="0"></span>
+                                <span class="indicator" data-index="1"></span>
+                                <span class="indicator" data-index="2"></span>
+                            </div>
+                        </div>
+                        <div class="product-info p-4 text-center">
+                            <h3 class="product-name h5 mb-3" style="height: 3rem; display: flex; align-items: center; justify-content: center;">Urban Legend</h3>
+                            <p class="product-description text-white mb-3">Edición limitada solo 100 unidades</p>
+                            <div class="product-price d-flex justify-content-center align-items-center gap-3 mb-3">
+                                <span class="price h4 text-white mb-0">$185.000</span>
+                                <span class="old-price text-white text-decoration-line-through">$200.000</span>
                             </div>
                             <button class="btn btn-light btn-lg btn-quick-view w-100">
                                 <i class="fas fa-eye me-2"></i>Vista Rápida
